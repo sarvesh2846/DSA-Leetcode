@@ -4,13 +4,11 @@ class Trie {
         Node[] children = new Node[26];
         boolean endOfWord = false;
 
-
         public Node(){
             for(int i = 0; i < children.length; i++){
                 children[i] = null;
             }
         }
-
     }
 
     Node root;

@@ -35,39 +35,38 @@ class Solution {
         currNode.endOfWord = true;
     }
 
-    // LONGEST COMMON PREFIX
-    
-public static String longestCommonPrefixUtil(
-    Node root, String ans, int totalWords) {
-
-    // Base case 1: A word ends at this node
-    if (root.endOfWord) {
-        return ans;
-    }
-
-    for (int i = 0; i < root.children.length; i++) {
-
-        if (root.children[i] != null) {
-
-            // Base case 2: Character is not common in all words
-            if (root.children[i].freq != totalWords) {
-                return ans;
-            }
-
-            // Continue traversing the common prefix
-            return longestCommonPrefixUtil(root.children[i],ans + (char)(i + 'a'),totalWords);
-        }
-    }
-
-    return ans;
-}
-
-
+    //# LOGIC & CONSIDRATION
     //freq stores how many words pass through a particular Trie node.
     //We use totalWords because we want to check whether a character is present in ALL the input words, not just some of them
 
-    public String longestCommonPrefix(String[] strs) {
+    
+    public static String longestCommonPrefixUtil(
+        Node root, String ans, int totalWords) {
 
+        // Base case 1: A word ends at this node
+        if (root.endOfWord) {
+            return ans;
+        }
+
+        for (int i = 0; i < root.children.length; i++) {
+
+            if (root.children[i] != null) {
+
+                // Base case 2: Character is not common in all words
+                if (root.children[i].freq != totalWords) {
+                    return ans;
+                }
+
+                // Continue traversing the common prefix
+                return longestCommonPrefixUtil(root.children[i],ans + (char)(i + 'a'),totalWords);
+            }
+        }
+
+        return ans;
+    }
+
+    public String longestCommonPrefix(String[] strs) {
+        //Edge cases
         if (strs.length == 0) {
             return "";
         }
